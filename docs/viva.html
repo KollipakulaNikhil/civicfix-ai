@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CivicFix AI Viva Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column, a diagram per claim, each viva question as a labelled block with file:line proof. */
+:root{
+  --bg:#f5f7f6; --panel:#ffffff; --ink:#14201d; --muted:#51625d; --line:#d6dfdc;
+  --accent:#0b6b5c; --accent-soft:#dff0ec; --warn:#a8500f; --warn-soft:#fbeadb; --ok:#1d7a3a;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1715; --panel:#16211e; --ink:#e6efec; --muted:#9fb3ad; --line:#2a3a36; --accent:#4fc9b2; --accent-soft:#17332e; --warn:#f0a35e; --warn-soft:#3a2a18; --ok:#6fd08c; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1715; --panel:#16211e; --ink:#e6efec; --muted:#9fb3ad; --line:#2a3a36; --accent:#4fc9b2; --accent-soft:#17332e; --warn:#f0a35e; --warn-soft:#3a2a18; --ok:#6fd08c; color-scheme:dark;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 72px}
+header{padding:28px 0 12px}
+h1{font:700 clamp(30px,5vw,46px)/1.1 var(--display);margin:0 0 8px;text-wrap:balance}
+h2{font:700 26px/1.2 var(--display);margin:0 0 6px;text-wrap:balance}
+h3{font:600 17px/1.3 var(--body);margin:20px 0 6px}
+p{margin:6px 0 10px;max-width:72ch}
+.lede{color:var(--muted);font-size:18px;max-width:64ch}
+a{color:var(--accent)}
+code,.mono{font-family:var(--mono);font-size:.88em}
+code{background:var(--accent-soft);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+nav a{font-size:14px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--panel);padding:4px 10px;border-radius:999px}
+nav a:hover,nav a:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+section{margin-top:44px}
+.num{font:500 13px var(--mono);color:var(--accent);letter-spacing:.04em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.say{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.say b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.warn{border-left:4px solid var(--warn);background:var(--warn-soft);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.warn b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);margin-bottom:2px}
+ul{margin:6px 0 10px;padding-left:20px}li{margin:3px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:560px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+pre{margin:8px 0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font:13px/1.5 var(--mono)}
+figure{margin:14px 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+figure .scroll{padding-bottom:4px}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+svg{display:block;min-width:700px;width:100%;height:auto;color:var(--ink)}
+svg text{font:12.5px var(--body);fill:currentColor}
+svg .t{font-weight:600}
+svg .s{font-size:11px;fill:var(--muted)}
+svg .box{fill:var(--panel);stroke:currentColor;stroke-width:1.2}
+svg .hot{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+svg .ext{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1.4}
+svg .grp{fill:none;stroke:var(--muted);stroke-dasharray:5 4;stroke-width:1.2}
+svg .ln{stroke:currentColor;stroke-width:1.4;fill:none}
+.pill{display:inline-block;font:500 12px var(--mono);padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+.live{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.live a{font-family:var(--mono);font-size:14px}
+footer{margin-top:56px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="num">CSB312 CA-4 · VIVA GUIDE</div>
+  <h1>CivicFix AI: how it works and what to say</h1>
+  <p class="lede">Citizens report potholes, garbage, water leaks, streetlight and drainage faults by text, photo or voice. An AI workflow turns the report into validated JSON, double-checks it with a second model, and backend rules decide what actually happens.</p>
+  <div class="live">
+    <span class="pill">live</span>
+    <a href="https://civicfix-ai-9sc1.onrender.com/">civicfix-ai-9sc1.onrender.com</a>
+    <span class="pill">code</span>
+    <a href="https://github.com/KollipakulaNikhil/civicfix-ai">github.com/KollipakulaNikhil/civicfix-ai</a>
+  </div>
+  <nav aria-label="Sections">
+    <a href="#arch">Final architecture</a><a href="#flow">Pipeline</a><a href="#pre">Preprocessing</a><a href="#model">Model selection</a>
+    <a href="#llm">LLM and API key</a><a href="#prompt">Prompt</a><a href="#json">Frontend JSON</a><a href="#schema">Schema</a>
+    <a href="#errors">Errors</a><a href="#nokey">No API key</a><a href="#cost">Cost</a><a href="#db">Database</a><a href="#deploy">Deployment</a><a href="#honest">Honest notes</a>
+  </nav>
+</header>
+
+<section id="arch">
+  <div class="num">01</div>
+  <h2>Final architecture</h2>
+  <p>One FastAPI service holds every secret and every decision. The browser only sends requests and draws results.</p>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 960 340" role="img" aria-label="Browser calls a FastAPI service on Render. The service reads and writes SQLite and calls Gemini and Groq over HTTPS with keys held in environment variables.">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect class="box" x="16" y="115" width="180" height="110" rx="8"/>
+      <text class="t" x="106" y="147" text-anchor="middle">Browser</text>
+      <text class="s" x="106" y="167" text-anchor="middle">static/index.html + app.js</text>
+      <text class="s" x="106" y="184" text-anchor="middle">token in localStorage</text>
+      <text class="s" x="106" y="201" text-anchor="middle">no API keys here</text>
+      <path class="ln" d="M196 170H286" marker-end="url(#ar)"/>
+      <text class="s" x="241" y="154" text-anchor="middle">JSON or</text>
+      <text class="s" x="241" y="166" text-anchor="middle">multipart</text>
+      <text class="s" x="241" y="190" text-anchor="middle">+ Bearer</text>
+      <rect class="grp" x="290" y="30" width="390" height="280" rx="10"/>
+      <text class="s" x="304" y="50">Render web service · Docker · FastAPI (app/main.py)</text>
+      <rect class="box" x="310" y="64" width="350" height="52" rx="6"/>
+      <text class="t" x="485" y="86" text-anchor="middle">API layer</text>
+      <text class="s" x="485" y="104" text-anchor="middle">auth.py · Pydantic models · upload checks</text>
+      <rect class="hot" x="310" y="134" width="350" height="62" rx="6"/>
+      <text class="t" x="485" y="158" text-anchor="middle">Pipeline (pipeline.py)</text>
+      <text class="s" x="485" y="176" text-anchor="middle">preprocess · router · prompts · verify · rules</text>
+      <text class="s" x="485" y="190" text-anchor="middle">grounding checks · duplicates · audit</text>
+      <rect class="box" x="310" y="214" width="350" height="76" rx="6"/>
+      <text class="t" x="485" y="238" text-anchor="middle">LLM gateway (llm/gateway.py)</text>
+      <text class="s" x="485" y="256" text-anchor="middle">retries · circuit breaker · budget guard</text>
+      <text class="s" x="485" y="272" text-anchor="middle">structured.py: JSON-schema validate + repair</text>
+      <path class="ln" d="M485 116V134M485 196V214" marker-end="url(#ar)"/>
+      <rect class="box" x="760" y="64" width="190" height="110" rx="8"/>
+      <text class="t" x="855" y="94" text-anchor="middle">SQLite</text>
+      <text class="s" x="855" y="114" text-anchor="middle">complaints (+ JSON columns)</text>
+      <text class="s" x="855" y="130" text-anchor="middle">workflow_runs · stages</text>
+      <text class="s" x="855" y="146" text-anchor="middle">llm_calls · audit_log</text>
+      <text class="s" x="855" y="162" text-anchor="middle">budgets · llm_cache · users</text>
+      <path class="ln" d="M660 160H760" marker-end="url(#ar)"/>
+      <text class="s" x="710" y="150" text-anchor="middle">SQL</text>
+      <rect class="ext" x="760" y="214" width="190" height="96" rx="8"/>
+      <text class="t" x="855" y="240" text-anchor="middle">LLM providers</text>
+      <text class="s" x="855" y="260" text-anchor="middle">Gemini Flash · Flash-Lite</text>
+      <text class="s" x="855" y="276" text-anchor="middle">Groq gpt-oss 120B · 20B</text>
+      <text class="s" x="855" y="294" text-anchor="middle">fallback: offline sim models</text>
+      <path class="ln" d="M660 252H760" marker-end="url(#ar)"/>
+      <text class="s" x="710" y="242" text-anchor="middle">HTTPS JSON</text>
+      <text class="s" x="710" y="274" text-anchor="middle">key from env</text>
+    </svg>
+    </div>
+    <figcaption>Final architecture. Keys live only in the server environment. The gateway is the only code that talks to a model.</figcaption>
+  </figure>
+  <div class="grid2">
+    <div class="card"><h3>Layers</h3><ul>
+      <li><b>Frontend:</b> plain HTML, CSS and JS in <code>static/</code>.</li>
+      <li><b>Backend:</b> FastAPI, <code>app/main.py</code>.</li>
+      <li><b>AI layer:</b> router, gateway, structured output in <code>app/llm/</code>.</li>
+      <li><b>Data:</b> SQLite file, JSON stored in TEXT columns.</li>
+    </ul></div>
+    <div class="card"><h3>Roles</h3><ul>
+      <li><b>Citizen:</b> files and tracks complaints.</li>
+      <li><b>Officer:</b> works the queue for one department.</li>
+      <li><b>Admin:</b> audit log, usage, budgets, fault injection, evaluation.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="num">02</div>
+  <h2>The pipeline, stage by stage</h2>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 1000 300" role="img" aria-label="Ten pipeline stages in two rows, from input and authorization to the database write and response.">
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g>
+        <rect class="box" x="15" y="30" width="170" height="86" rx="7"/><text class="s" x="25" y="48">1</text><text class="t" x="100" y="68" text-anchor="middle">Input + auth</text><text class="s" x="100" y="88" text-anchor="middle">Pydantic, token, rate</text><text class="s" x="100" y="102" text-anchor="middle">limit, idempotency</text>
+        <rect class="box" x="215" y="30" width="170" height="86" rx="7"/><text class="s" x="225" y="48">2</text><text class="t" x="300" y="68" text-anchor="middle">Preprocess</text><text class="s" x="300" y="88" text-anchor="middle">media, PII mask,</text><text class="s" x="300" y="102" text-anchor="middle">injection scan, tokens</text>
+        <rect class="box" x="415" y="30" width="170" height="86" rx="7"/><text class="s" x="425" y="48">3</text><text class="t" x="500" y="68" text-anchor="middle">Cache + long input</text><text class="s" x="500" y="88" text-anchor="middle">hit = zero cost;</text><text class="s" x="500" y="102" text-anchor="middle">chunk and summarise</text>
+        <rect class="hot" x="615" y="30" width="170" height="86" rx="7"/><text class="s" x="625" y="48">4</text><text class="t" x="700" y="68" text-anchor="middle">Model selection</text><text class="s" x="700" y="88" text-anchor="middle">score + budget plan</text><text class="s" x="700" y="102" text-anchor="middle">= fallback chain</text>
+        <rect class="hot" x="815" y="30" width="170" height="86" rx="7"/><text class="s" x="825" y="48">5</text><text class="t" x="900" y="68" text-anchor="middle">LLM extraction</text><text class="s" x="900" y="88" text-anchor="middle">system + user prompt,</text><text class="s" x="900" y="102" text-anchor="middle">few-shot, JSON out</text>
+      </g>
+      <path class="ln" d="M185 73H215M385 73H415M585 73H615M785 73H815" marker-end="url(#ar2)"/>
+      <path class="ln" d="M900 116V150H100V176" marker-end="url(#ar2)"/>
+      <g>
+        <rect class="hot" x="15" y="176" width="170" height="86" rx="7"/><text class="s" x="25" y="194">6</text><text class="t" x="100" y="214" text-anchor="middle">Schema validate</text><text class="s" x="100" y="234" text-anchor="middle">jsonschema, 1 repair</text><text class="s" x="100" y="248" text-anchor="middle">retry, next model</text>
+        <rect class="box" x="215" y="176" width="170" height="86" rx="7"/><text class="s" x="225" y="194">7</text><text class="t" x="300" y="214" text-anchor="middle">Grounding checks</text><text class="s" x="300" y="234" text-anchor="middle">drop invented place,</text><text class="s" x="300" y="248" text-anchor="middle">date, quote; clarify</text>
+        <rect class="hot" x="415" y="176" width="170" height="86" rx="7"/><text class="s" x="425" y="194">8</text><text class="t" x="500" y="214" text-anchor="middle">Verification</text><text class="s" x="500" y="234" text-anchor="middle">2nd vendor; 3rd model</text><text class="s" x="500" y="248" text-anchor="middle">breaks a tie</text>
+        <rect class="box" x="615" y="176" width="170" height="86" rx="7"/><text class="s" x="625" y="194">9</text><text class="t" x="700" y="214" text-anchor="middle">Duplicates + rules</text><text class="s" x="700" y="234" text-anchor="middle">TF-IDF match, priority,</text><text class="s" x="700" y="248" text-anchor="middle">authorization</text>
+        <rect class="box" x="815" y="176" width="170" height="86" rx="7"/><text class="s" x="825" y="194">10</text><text class="t" x="900" y="214" text-anchor="middle">DB + audit</text><text class="s" x="900" y="234" text-anchor="middle">one transaction,</text><text class="s" x="900" y="248" text-anchor="middle">JSON response</text>
+      </g>
+      <path class="ln" d="M185 219H215M385 219H415M585 219H615M785 219H815" marker-end="url(#ar2)"/>
+      <text class="s" x="500" y="286" text-anchor="middle">Shaded boxes are the AI-facing stages. Everything else is deterministic code.</text>
+    </svg>
+    </div>
+    <figcaption>One complaint, ten stages. Each stage writes a row to <code>workflow_stages</code>, so the UI and the admin tab can replay what happened.</figcaption>
+  </figure>
+  <div class="say"><b>Say this</b>The AI only recommends. Deterministic rules in <code>rules.py</code> decide priority, department and merging, so a model that is wrong or tricked cannot close tickets or raise priority.</div>
+</section>
+
+<section id="pre">
+  <div class="num">03</div>
+  <h2>Preprocessing</h2>
+  <p>Code: <code>pipeline.py:336-375</code>, stage <code>preprocess</code>.</p>
+  <div class="grid2">
+    <div class="card"><h3>What it does</h3><ul>
+      <li>Validates and analyses the photo, transcribes audio, in parallel threads (<code>:345-362</code>).</li>
+      <li>Masks emails and phone numbers: <code>security.mask_pii</code> (<code>:366</code>).</li>
+      <li>Scans 13 prompt-injection patterns: <code>security.scan_injection</code> (<code>:367</code>).</li>
+      <li>Estimates tokens. Over 60,000 is rejected with HTTP 413 (<code>:370</code>).</li>
+      <li>Over 1,200 tokens: chunk and summarise (<code>_reduce_long_text</code>, <code>:126</code>).</li>
+    </ul></div>
+    <div class="card"><h3>Before any cost</h3><ul>
+      <li>Idempotency key blocks double clicks (<code>:286</code>).</li>
+      <li>Same text within 10 minutes returns the original ticket (<code>:298</code>).</li>
+      <li>Max 5 complaints a day per citizen (<code>config.py:59</code>).</li>
+      <li>Empty description: ask a question, spend nothing (<code>:381</code>).</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="model">
+  <div class="num">04</div>
+  <h2>Model selection</h2>
+  <p>Code: <code>llm/router.py:33</code> <code>select()</code>, called at <code>pipeline.py:414</code>.</p>
+  <pre>score = w_quality × quality/5  −  w_cost × cost  −  w_latency × latency
+filters: breaker closed · context fits · vision if needed · free-only when budget low
+verify : +0.6 if the model's vendor differs from the extractor's
+result  : ranked list = the fallback chain</pre>
+  <div class="scroll"><table>
+    <tr><th>Task</th><th>Min quality</th><th>Leans toward</th></tr>
+    <tr><td>summarize_chunk</td><td>2</td><td>cheap, open-weight</td></tr>
+    <tr><td>extract</td><td>3</td><td>balanced quality and cost</td></tr>
+    <tr><td>verify</td><td>3</td><td>quality, different vendor</td></tr>
+    <tr><td>tiebreak</td><td>4</td><td>highest quality</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="card"><h3>Live models</h3><ul><li>gemini-flash, gemini-lite (Google)</li><li>groq-llama-70b, groq-llama-8b (Groq, open-weight gpt-oss)</li></ul></div>
+    <div class="card"><h3>User choice</h3><p>The UI sends <code>model</code>; the backend forces it with <code>strict_model</code> (<code>main.py:123-126</code>). If it fails, the API returns <code>MODEL_FAILED</code> plus <code>alternative_models</code> and asks the user to pick another (<code>pipeline.py:95-101</code>).</p></div>
+  </div>
+  <div class="say"><b>Say this</b>The chosen model and the reason are recorded in the <code>model_selection</code> stage (<code>pipeline.py:439</code>), so I can show which model ran and why.</div>
+</section>
+
+<section id="llm">
+  <div class="num">05</div>
+  <h2>LLM processing and the API key</h2>
+  <ul>
+    <li>Keys load from environment in <code>config.py:24-30</code>. They are used only in <code>providers.py:97-101</code>, in the <code>Authorization: Bearer</code> header.</li>
+    <li>Adapters use plain <code>httpx</code> against an OpenAI-compatible <code>/chat/completions</code> endpoint (<code>providers.py:77-93</code>).</li>
+    <li>Parameters: temperature 0.1, top_p 0.9, max_tokens 700, <code>response_format: json_object</code>.</li>
+    <li>Every call goes through <code>gateway.call</code> (<code>gateway.py:95</code>) and is logged to <code>llm_calls</code>.</li>
+  </ul>
+  <h3>How validated input reaches the model</h3>
+  <pre>pipeline._run:410   system, user_prompt = prompts.SYSTEM_EXTRACT, build_extract_user(text)
+pipeline._run:450   structured.generate(...)
+structured.py:53    gateway.call(...)
+gateway.py:115      providers.dispatch(...)
+providers.py:59     httpx.post(url, json=body)      # JSON request to the provider</pre>
+</section>
+
+<section id="prompt">
+  <div class="num">06</div>
+  <h2>Prompt and technique</h2>
+  <p>Both a system prompt and a user prompt. Code: <code>prompts.py</code>, version <code>v1.3</code>.</p>
+  <div class="scroll"><table>
+    <tr><th>Layer</th><th>Trust</th><th>Content</th></tr>
+    <tr><td>System prompt</td><td>trusted</td><td>persona, HARD RULES, JSON output contract (<code>:22-41</code>)</td></tr>
+    <tr><td>User prompt: task</td><td>trusted</td><td><code>TASK:</code> line and 2 few-shot examples (<code>:43,66</code>)</td></tr>
+    <tr><td>User prompt: data</td><td><b>untrusted</b></td><td>citizen text inside <code>&lt;untrusted_content nonce=…&gt;</code> (<code>security.wrap_untrusted</code>)</td></tr>
+  </table></div>
+  <h3>Techniques to name</h3>
+  <ul>
+    <li>Role prompting and schema-constrained JSON output.</li>
+    <li>Few-shot examples (2), added in v1.2 to stop invented locations.</li>
+    <li>Untrusted-data separation with a random nonce, against prompt injection.</li>
+    <li>"Use null if unknown" rule against hallucination.</li>
+    <li>Repair prompt that quotes the validator error back to the model (<code>:90</code>).</li>
+    <li>Versioned prompts v1.0 to v1.3, stored with every run.</li>
+  </ul>
+</section>
+
+<section id="json">
+  <div class="num">07</div>
+  <h2>Frontend JSON request to backend</h2>
+  <div class="scroll"><table>
+    <tr><th>What</th><th>Frontend line</th><th>Backend line</th></tr>
+    <tr><td>JSON helper: <code>JSON.stringify</code> and <code>Content-Type: application/json</code></td><td><code>static/app.js:9-10</code></td><td>—</td></tr>
+    <tr><td>Login and register</td><td><code>app.js:39</code></td><td><code>main.py:70,79</code> (Pydantic <code>RegisterIn</code>, <code>LoginIn</code>)</td></tr>
+    <tr><td>Retry with another model <code>{model}</code></td><td><code>app.js:192</code></td><td><code>main.py:143-152</code></td></tr>
+    <tr><td>Clarification answer <code>{text}</code></td><td><code>app.js:198</code></td><td><code>main.py:155</code> (<code>ClarifyIn</code>)</td></tr>
+    <tr><td>Complaint submit, multipart FormData</td><td><code>app.js:112-124</code></td><td><code>main.py:108-140</code></td></tr>
+  </table></div>
+  <div class="warn"><b>Be accurate</b>The main complaint form is multipart FormData, not JSON, because it carries image and audio files. The backend replies with JSON, and the JSON endpoints use Pydantic validation.</div>
+</section>
+
+<section id="schema">
+  <div class="num">08</div>
+  <h2>Structured output and schema validation</h2>
+  <ul>
+    <li>JSON Schema (Draft 2020-12) for extraction, verification, chunk summary and image: <code>schemas.py:11-72</code>.</li>
+    <li><code>parse_and_validate</code> (<code>schemas.py:110</code>) strips code fences, parses, then validates with <code>jsonschema</code>. Enums and min/max ranges are enforced.</li>
+    <li><code>structured.py:37</code>: 2 attempts per model, the second with a repair prompt, then escalate to the next model.</li>
+    <li>Still invalid: complaint saved as <code>PENDING_REVIEW</code> with error <code>INVALID_AI_OUTPUT</code> (<code>pipeline.py:460</code>). The system never reports success on bad output.</li>
+    <li>After the schema: grounding checks remove an invented location, date or quote (<code>pipeline.py:470-525</code>).</li>
+  </ul>
+  <h3>Real validated output from the live site</h3>
+  <pre>{ "category": "pothole", "confidence": 0.97, "severity": 4, "hazard": true,
+  "location": "MG Road near City Mall",
+  "summary": "Large pothole on MG Road near City Mall; a bike nearly fell yesterday.",
+  "department": "Roads &amp; Infrastructure", "priority": "P1" }
+extracted by gemini-flash · verified by groq-llama-70b (AGREE) · cost $0.00</pre>
+</section>
+
+<section id="errors">
+  <div class="num">09</div>
+  <h2>Error handling: when one thing stops working</h2>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 1000 170" role="img" aria-label="A failing model call is retried with backoff, trips a circuit breaker, falls back to the next model, and if every model fails the complaint is still saved with status AI_UNAVAILABLE.">
+      <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect class="box" x="8" y="40" width="140" height="78" rx="7"/><text class="t" x="78" y="68" text-anchor="middle">Model call</text><text class="s" x="78" y="88" text-anchor="middle">timeout, 429, 5xx,</text><text class="s" x="78" y="102" text-anchor="middle">401, bad JSON</text>
+      <rect class="box" x="176" y="40" width="140" height="78" rx="7"/><text class="t" x="246" y="68" text-anchor="middle">Retry x2</text><text class="s" x="246" y="88" text-anchor="middle">exponential backoff</text><text class="s" x="246" y="102" text-anchor="middle">401 is never retried</text>
+      <rect class="box" x="344" y="40" width="140" height="78" rx="7"/><text class="t" x="414" y="68" text-anchor="middle">Circuit breaker</text><text class="s" x="414" y="88" text-anchor="middle">3 failures = open</text><text class="s" x="414" y="102" text-anchor="middle">for 60 s</text>
+      <rect class="hot" x="512" y="40" width="140" height="78" rx="7"/><text class="t" x="582" y="68" text-anchor="middle">Next model</text><text class="s" x="582" y="88" text-anchor="middle">fallback chain from</text><text class="s" x="582" y="102" text-anchor="middle">the router</text>
+      <rect class="box" x="680" y="40" width="140" height="78" rx="7"/><text class="t" x="750" y="68" text-anchor="middle">All failed</text><text class="s" x="750" y="88" text-anchor="middle">HTTP 202, clear</text><text class="s" x="750" y="102" text-anchor="middle">message to the user</text>
+      <rect class="ext" x="848" y="40" width="144" height="78" rx="7"/><text class="t" x="920" y="68" text-anchor="middle">Still saved</text><text class="s" x="920" y="88" text-anchor="middle">AI_UNAVAILABLE,</text><text class="s" x="920" y="102" text-anchor="middle">manual handling</text>
+      <path class="ln" d="M148 79H176M316 79H344M484 79H512M652 79H680M820 79H848" marker-end="url(#ar3)"/>
+      <text class="s" x="500" y="152" text-anchor="middle">gateway.py:95-142 · structured.py:37-76 · pipeline.py:449-465</text>
+    </svg>
+    </div>
+    <figcaption>Failure path for one model call. The complaint is never lost and the response never claims success.</figcaption>
+  </figure>
+  <div class="scroll"><table>
+    <tr><th>Failure</th><th>Result</th><th>Code</th></tr>
+    <tr><td>Timeout, rate limit, 5xx</td><td>retry, then fallback</td><td><code>gateway.py:109-141</code></td></tr>
+    <tr><td>Invalid JSON or schema</td><td>repair retry, then next model, then <code>PENDING_REVIEW</code></td><td><code>structured.py</code></td></tr>
+    <tr><td>Chosen model fails</td><td><code>MODEL_FAILED</code>, shows alternatives</td><td><code>pipeline.py:95</code></td></tr>
+    <tr><td>Budget exhausted</td><td><code>BUDGET_BLOCKED</code>, HTTP 402</td><td><code>pipeline.py:434</code></td></tr>
+    <tr><td>Unexpected exception</td><td>saved as <code>PENDING_REVIEW</code>, HTTP 500</td><td><code>pipeline.py:329-332</code></td></tr>
+  </table></div>
+</section>
+
+<section id="nokey">
+  <div class="num">10</div>
+  <h2>Scenario: "I remove the API key"</h2>
+  <div class="scroll"><table>
+    <tr><th>Case</th><th>What happens</th><th>Code</th></tr>
+    <tr><td>All keys removed, mode auto</td><td>Switches to <b>sim mode</b>. Offline stand-in models keep the app working. No error is shown.</td><td><code>config.py:35-37</code></td></tr>
+    <tr><td>All keys removed, <code>CIVICFIX_MODE=live</code></td><td>No models registered. Complaint saved as <code>AI_UNAVAILABLE</code>: "No eligible model available".</td><td><code>pipeline.py:442-445</code></td></tr>
+    <tr><td>One key removed</td><td>That vendor's models disappear. The other vendor handles the job.</td><td><code>registry.py:39-48</code></td></tr>
+    <tr><td>Key present but wrong</td><td>401 becomes <code>ProviderAuthError</code>. Not retried, breaker opens at once, next model takes over.</td><td><code>gateway.py:133-135</code></td></tr>
+  </table></div>
+  <div class="say"><b>Say this</b>The system degrades in steps. A missing or bad key never crashes the request, and the citizen's complaint is always saved.</div>
+  <div class="warn"><b>Demo tip</b>Show this on a local copy. Do not remove keys from the live Render service.</div>
+</section>
+
+<section id="cost">
+  <div class="num">11</div>
+  <h2>Cost management</h2>
+  <ul>
+    <li>Prices per million tokens in <code>registry.py</code>; <code>cost()</code> at <code>:31</code>.</li>
+    <li>Budget guard before every paid call: <code>gateway.py:103-106</code>.</li>
+    <li>Every call logged to <code>llm_calls</code> with tokens and cost (<code>gateway.py:145</code>).</li>
+    <li>Limits: $0.25 per user per day, $5.00 for the project (<code>config.py:49-50</code>). Admin can change them (<code>PUT /api/admin/budget</code>).</li>
+    <li>Pre-flight plan (<code>pipeline.py:418-441</code>): full run, skip verification, free model only, or block.</li>
+    <li>Savings: result cache (<code>llm_cache</code>), cheap models for summaries, chunking, verification skipped when money is low.</li>
+  </ul>
+  <div class="warn"><b>Be accurate</b>The live models are free tier, so real spend is $0. The dollar budget only shows an effect in sim mode, whose stand-in models carry notional prices.</div>
+</section>
+
+<section id="db">
+  <div class="num">12</div>
+  <h2>Database and stored JSON</h2>
+  <p>SQLite, schema in <code>app/db.py:20-133</code>. The model's validated JSON is stored in TEXT columns.</p>
+  <div class="scroll"><table>
+    <tr><th>Table</th><th>Holds</th></tr>
+    <tr><td><code>complaints</code></td><td>ticket data plus <code>extraction_json</code>, <code>verification_json</code>, <code>rules_json</code></td></tr>
+    <tr><td><code>workflow_runs</code>, <code>workflow_stages</code></td><td>one run per complaint, one row per stage with model and validation result</td></tr>
+    <tr><td><code>llm_calls</code></td><td>every model call: tokens, cost, latency, temperature, attempt, error type</td></tr>
+    <tr><td><code>audit_log</code></td><td>who did what, including rejected AI recommendations</td></tr>
+    <tr><td><code>budgets</code>, <code>llm_cache</code>, <code>users</code>, <code>media</code></td><td>limits, cached results, accounts, uploaded files</td></tr>
+  </table></div>
+  <pre>SELECT id, status, category, extraction_json FROM complaints;
+SELECT stage, status, model_id, validation FROM workflow_stages WHERE run_id = 1;
+SELECT model_id, COUNT(*), SUM(cost_usd) FROM llm_calls GROUP BY model_id;</pre>
+</section>
+
+<section id="deploy">
+  <div class="num">13</div>
+  <h2>Deployment and evaluation</h2>
+  <ul>
+    <li>Deployed on Render from the repo's <code>Dockerfile</code>: <a href="https://civicfix-ai-9sc1.onrender.com/">civicfix-ai-9sc1.onrender.com</a>.</li>
+    <li>Checked from outside: <code>/api/health</code> returned 200 in live mode with 4 models; login worked; a real complaint went through extraction, verification and rules.</li>
+    <li>Evaluation: <code>python -m app.evaluation</code> runs the 10 mandatory tasks; admin UI has "Run evaluation".</li>
+    <li>Admin can inject faults (timeouts, malformed JSON, hallucination) to show error handling live.</li>
+  </ul>
+  <div class="warn"><b>Be accurate</b>This is Render, not ByteXL Nimbus. If your instructor requires Nimbus, the same Dockerfile deploys there. The free tier sleeps when idle and the SQLite file resets on redeploy, so open the URL a minute before you present.</div>
+</section>
+
+<section id="honest">
+  <div class="num">14</div>
+  <h2>Limits to state yourself</h2>
+  <ul>
+    <li>Sim mode uses rule-based stand-ins, not real LLMs. It exists for offline demos and tests.</li>
+    <li>Token counts are estimates (characters ÷ 4) unless the provider reports usage.</li>
+    <li>Contradiction and location detection is regex based, so it may ask an unneeded clarification. English only.</li>
+    <li>SQLite means a single instance. A production move would use Postgres.</li>
+  </ul>
+</section>
+
+<footer>Source: <code>civicfix/</code> in the repository. Line numbers refer to the committed code.</footer>
+</div>
+</body>
+</html>

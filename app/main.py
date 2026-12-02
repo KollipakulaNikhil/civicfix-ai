@@ -7,6 +7,7 @@ from pathlib import Path
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
+from fastapi.concurrency import run_in_threadpool
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -135,8 +136,10 @@ async def submit_complaint(
         raise HTTPException(422, f"Invalid upload: {e}")
     if len(text) > 500_000:
         raise HTTPException(413, "Text too large")
-    result = pipeline.submit(user, text=text, transcript=transcript, image_path=img_path, image_caption=image_caption,
-                             audio_path=aud_path, idempotency_key=idempotency_key or None, test=test)
+    # pipeline.submit blocks on LLM calls: run it in a worker thread so the event loop (and Render's health check) stays free
+    result = await run_in_threadpool(pipeline.submit, user, text=text, transcript=transcript, image_path=img_path,
+                                     image_caption=image_caption, audio_path=aud_path,
+                                     idempotency_key=idempotency_key or None, test=test)
     return JSONResponse(result, status_code=result.pop("http_status", 200))
 
 
